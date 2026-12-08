@@ -1,23 +1,49 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Heart, Sparkles } from 'lucide-react'
-import { cats } from '../domain/catalog'
+import type { CatType } from '../domain/types'
 import { useGame } from '../store/GameStore'
-import { Button, Brand, CatImage } from '../components/UI'
+
+const adoptionCats: { id: CatType; name: string; image: string }[] = [
+  { id: 'calico', name: '三花猫', image: 'adoption-cat-1.png' },
+  { id: 'black-white', name: '奶牛猫', image: 'adoption-cat-2.png' },
+  { id: 'gray', name: '小狸花', image: 'adoption-cat-3.png' },
+  { id: 'orange-white', name: '长毛白猫', image: 'adoption-cat-4.png' },
+  { id: 'tuxedo', name: '灰狸花', image: 'adoption-cat-5.png' },
+  { id: 'ginger', name: '大金橘', image: 'adoption-cat-6.png' },
+]
 
 export default function OnboardingPage() {
-  const { state, adopt } = useGame()
-  const [index, setIndex] = useState(() => Math.max(0, cats.findIndex((entry) => entry.id === state.profile.catType)))
-  const cat = cats[index]
-  return <main className="onboarding">
-    <div className="onboarding__brand"><Brand /><div className="onboarding__step">01 <span>/ 02</span></div></div>
-    <section className="adoption">
-      <div className="adoption__copy"><span className="eyebrow"><Sparkles size={14} /> 一場溫暖的相遇</span><h1>選一位<br /><em>陪伴你的夥伴</em></h1><p>從今天起，專注與成長的每一步，<br className="desktop-break" />都會有牠在身邊。</p>
-        <div className="adoption__dots">{cats.map((entry, i) => <button key={entry.id} aria-label={`選擇${entry.name}`} aria-pressed={i === index} className={i === index ? 'is-active' : ''} onClick={() => setIndex(i)} />)}</div>
-        <div className="adoption__controls"><button className="arrow-button" aria-label="上一隻貓咪" onClick={() => setIndex((index + cats.length - 1) % cats.length)}><ArrowLeft size={18} /></button><span>{String(index + 1).padStart(2, '0')} <small>/ 06</small></span><button className="arrow-button" aria-label="下一隻貓咪" onClick={() => setIndex((index + 1) % cats.length)}><ArrowRight size={18} /></button></div>
-        <Button className="adoption__confirm" onClick={() => adopt(cat.id)}><Heart size={17} fill="currentColor" /> 和{cat.name}一起回家</Button>
-        <span className="adoption__note">這會是你們故事的第一頁</span>
-      </div>
-      <div className="adoption__art"><div className="sun-doodle" /><div className="adoption__cat-wrap"><CatImage image={cat.image} alt={cat.name} className="adoption__cat" /></div><div className="adoption__nameplate"><b>{cat.name}</b><span>{cat.tag}</span></div><span className="sparkle sparkle--one">✦</span><span className="sparkle sparkle--two">✧</span><div className="adoption__ground" /></div>
-    </section>
+  const { adopt } = useGame()
+  const [started, setStarted] = useState(false)
+  const [index, setIndex] = useState(0)
+  const selected = adoptionCats[index]
+  const assetBase = `${import.meta.env.BASE_URL}assets/`
+
+  return <main className={`onboarding-reference ${started ? 'is-adopting' : 'is-splash'}`}>
+    <img
+      className="onboarding-reference__image"
+      src={`${assetBase}${started ? selected.image : 'adoption-splash.png'}`}
+      alt={started ? `${selected.name}领养页面` : 'MaoMemento 启动页面'}
+    />
+    {!started ? <button
+      className="onboarding-reference__start"
+      aria-label="开始选择猫咪"
+      onClick={() => setStarted(true)}
+    /> : <>
+      <button
+        className="onboarding-reference__previous"
+        aria-label="上一只猫咪"
+        onClick={() => setIndex((current) => (current + adoptionCats.length - 1) % adoptionCats.length)}
+      />
+      <button
+        className="onboarding-reference__next"
+        aria-label="下一只猫咪"
+        onClick={() => setIndex((current) => (current + 1) % adoptionCats.length)}
+      />
+      <button
+        className="onboarding-reference__confirm"
+        aria-label={`确认领养${selected.name}`}
+        onClick={() => adopt(selected.id)}
+      />
+    </>}
   </main>
 }

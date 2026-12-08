@@ -24,6 +24,11 @@ export default function ProfilePage({ onGrowth }: { onGrowth: () => void }) {
   const cat = cats.find((entry) => entry.id === state.profile.catType) ?? cats[0]
   const completed = state.tasks.filter((task) => task.completedAt !== null)
   return <div className="page profile-page">
+    <img className="reference-screen__image" src={`${import.meta.env.BASE_URL}assets/reference/ref-profile.png`} alt="" aria-hidden="true" />
+    <div className="reference-screen__hotspots">
+      <button className="reference-hotspot reference-hotspot--back" aria-label="打开成长旅程" onClick={onGrowth} />
+      <button className="reference-hotspot reference-hotspot--profile-edit" aria-label="修改个人资料" onClick={() => setEditing(true)} />
+    </div>
     <PageHeading eyebrow="YOUR LITTLE JOURNEY" title="我的小天地" subtitle="看看我们一起走过的每一步。" right={<Balance coins={state.profile.coins} />} />
     <section className="profile-card"><div className="profile-card__avatar"><CatImage image={cat.image} alt={state.profile.catName} /></div><div className="profile-card__info"><span>猫咪陪伴者</span><h2>{state.profile.nickname}<button aria-label="修改资料" onClick={() => setEditing(true)}><Edit3 size={15} /></button></h2><p>和 <b>{state.profile.catName}</b> 一起的第 {Math.max(1, Math.ceil((Date.now() - Math.min(...state.tasks.map((task) => task.createdAt), Date.now())) / 86400000))} 天</p></div><span className="profile-card__paw">🐾</span></section>
     <div className="profile-stats"><div><span className="profile-stat-icon profile-stat-icon--gold"><Trophy size={17} /></span><b>{state.profile.completedTasks}</b><small>完成任务</small></div><div><span className="profile-stat-icon profile-stat-icon--orange"><Target size={17} /></span><b>{formatDuration(state.profile.totalFocusSeconds)}</b><small>累计专注</small></div><div><span className="profile-stat-icon profile-stat-icon--green"><Heart size={17} /></span><b>{state.profile.growth}</b><small>陪伴成长</small></div></div>

@@ -36,6 +36,7 @@ export interface FocusSession {
   pausedAt: number | null
   status: FocusStatus
   taskTitle: string
+  difficulty: 'normal' | 'hard'
 }
 
 export interface WalletEntry {
@@ -63,7 +64,7 @@ export type GameAction =
   | { type: 'task/save'; task: AppTask }
   | { type: 'task/delete'; id: string }
   | { type: 'task/complete'; id: string; now: number }
-  | { type: 'focus/start'; id: string; plannedSeconds: number; taskTitle: string; now: number }
+  | { type: 'focus/start'; id: string; plannedSeconds: number; taskTitle: string; difficulty?: 'normal' | 'hard'; now: number }
   | { type: 'focus/pause'; id: string; now: number }
   | { type: 'focus/resume'; id: string; now: number }
   | { type: 'focus/finish'; id: string; interrupted: boolean; now: number }

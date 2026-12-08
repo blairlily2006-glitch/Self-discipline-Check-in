@@ -11,7 +11,7 @@ export interface GameApi {
   saveTask: (task: AppTask) => void
   deleteTask: (id: string) => void
   completeTask: (id: string) => void
-  startFocus: (plannedSeconds: number, taskTitle: string) => void
+  startFocus: (plannedSeconds: number, taskTitle: string, difficulty?: 'normal' | 'hard') => void
   pauseFocus: (id: string) => void
   resumeFocus: (id: string) => void
   finishFocus: (id: string, interrupted: boolean) => void
@@ -55,7 +55,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     saveTask: (task) => dispatch({ type: 'task/save', task }),
     deleteTask: (id) => dispatch({ type: 'task/delete', id }),
     completeTask: (id) => dispatch({ type: 'task/complete', id, now: Date.now() }),
-    startFocus: (plannedSeconds, taskTitle) => dispatch({ type: 'focus/start', id: crypto.randomUUID(), plannedSeconds, taskTitle, now: Date.now() }),
+    startFocus: (plannedSeconds, taskTitle, difficulty = 'normal') => dispatch({ type: 'focus/start', id: crypto.randomUUID(), plannedSeconds, taskTitle, difficulty, now: Date.now() }),
     pauseFocus: (id) => dispatch({ type: 'focus/pause', id, now: Date.now() }),
     resumeFocus: (id) => dispatch({ type: 'focus/resume', id, now: Date.now() }),
     finishFocus: (id, interrupted) => dispatch({ type: 'focus/finish', id, interrupted, now: Date.now() }),

@@ -95,6 +95,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         pausedAt: null,
         status: 'running',
         taskTitle: action.taskTitle,
+        difficulty: action.difficulty ?? 'normal',
       }
       return notice({ ...state, sessions: [session, ...state.sessions] }, '专注开始，团子陪着你')
     }
@@ -121,7 +122,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }))
       next = { ...next, profile: { ...next.profile, totalFocusSeconds: next.profile.totalFocusSeconds + elapsed, mood: completed ? '今天也很棒' : '需要休息一下' } }
       if (completed) {
-        const coins = Math.max(5, Math.floor(session.plannedSeconds / 300) * 3)
+        const coins = session.difficulty === 'hard' ? 20 : Math.max(5, Math.floor(session.plannedSeconds / 300) * 3)
         const growth = Math.max(3, Math.floor(session.plannedSeconds / 600) * 4)
         next = { ...next, profile: { ...next.profile, growth: next.profile.growth + growth } }
         next = addLedger(next, { transactionKey: `focus-${session.id}`, amount: coins, reason: '专注完成奖励', createdAt: action.now })
@@ -183,7 +184,7 @@ export function validateState(value: unknown): GameState {
     ...stored,
     profile,
     tasks: stored.tasks.filter((task): task is AppTask => Boolean(task && typeof task.id === 'string' && typeof task.title === 'string')),
-    sessions: stored.sessions.filter((session): session is FocusSession => Boolean(session && typeof session.id === 'string' && typeof session.plannedSeconds === 'number')),
+    sessions: stored.sessions.filter((session): session is FocusSession => Boolean(session && typeof session.id === 'string' && typeof session.plannedSeconds === 'number')).map((session) => ({ ...session, difficulty: session.difficulty === 'hard' ? 'hard' : 'normal' })),
     inventory: { ...initial.inventory, ...(stored.inventory ?? {}) },
     ledger: Array.isArray(stored.ledger) ? stored.ledger : [],
     claimedGrowth: Array.isArray(stored.claimedGrowth) ? stored.claimedGrowth : [],
