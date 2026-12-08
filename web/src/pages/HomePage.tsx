@@ -8,7 +8,7 @@ import { Balance, Button, CatImage, EmptyState, Modal } from '../components/UI'
 const taskCategories = ['学习', '工作', '生活', '运动', '其他']
 const focusLevels = ['轻松', '适中', '专注']
 
-export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: string) => void; onFocus: () => void }) {
+export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: string) => void; onFocus: (taskTitle?: string) => void }) {
   const { state, completeTask, toggleNight, saveTask } = useGame()
   const [adding, setAdding] = useState(false)
   const [title, setTitle] = useState('')
@@ -38,8 +38,8 @@ export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: s
         <div className="today-panel__heading"><h2>今日任务 <small>{completedToday}/{todayTasks.length}</small></h2><button className="text-link" onClick={() => onNavigate('tasks')}>查看更多 <ArrowRight size={14} /></button></div>
         {todayTasks.length ? <div className="today-list">{todayTasks.map((task) => <div className={`today-task ${task.completedAt !== null ? 'today-task--done' : ''}`} key={task.id}>
           <button className="today-task__check" aria-label={task.completedAt !== null ? `${task.title}已完成` : `完成${task.title}`} onClick={() => task.completedAt === null && completeTask(task.id)}>{task.completedAt !== null ? <Check size={14} /> : <Circle size={21} />}</button>
-          <button className="today-task__title" onClick={onFocus}>{task.title}</button>
-          <button className="today-task__play" onClick={onFocus} aria-label={`专注完成${task.title}`}><Play size={15} fill="currentColor" /></button>
+          <button className="today-task__title" onClick={() => onFocus(task.title)}>{task.title}</button>
+          <button className="today-task__play" onClick={() => onFocus(task.title)} aria-label={`专注完成${task.title}`}><Play size={15} fill="currentColor" /></button>
         </div>)}</div> : <EmptyState title="今天还没有小目标" detail="添加一件小事，开始积累成长吧。" />}
         <Button className="today-add" onClick={() => { setTitle(''); setAdding(true) }}><Plus size={17} /> 添加任务</Button>
       </section>

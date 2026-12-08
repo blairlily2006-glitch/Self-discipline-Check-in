@@ -10,11 +10,11 @@ function clock(seconds: number) {
   return `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`
 }
 
-export default function FocusPage({ onBack }: { onBack: () => void }) {
+export default function FocusPage({ onBack, taskTitle }: { onBack: () => void; taskTitle?: string }) {
   const { state, startFocus, pauseFocus, resumeFocus, finishFocus } = useGame()
   const [tick, setTick] = useState(Date.now())
   const [minutes, setMinutes] = useState(25)
-  const [taskId, setTaskId] = useState('')
+  const [taskId, setTaskId] = useState(() => state.tasks.find((task) => task.title === taskTitle && task.completedAt === null)?.id ?? '')
   const [dismissedOutcomeId, setDismissedOutcomeId] = useState<string | null>(null)
   useEffect(() => {
     const timer = window.setInterval(() => setTick(Date.now()), 250)

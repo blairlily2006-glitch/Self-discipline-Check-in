@@ -16,6 +16,7 @@ export default function App() {
   const { notice, dismiss } = useGameNotice()
   const [page, setPage] = useState('home')
   const [shopMode, setShopMode] = useState<'shop' | 'wardrobe'>('shop')
+  const [focusTaskTitle, setFocusTaskTitle] = useState('')
   useEffect(() => {
     const updateScale = () => {
       const scale = Math.min(window.innerWidth / 393, window.innerHeight / 852, 1)
@@ -33,28 +34,32 @@ export default function App() {
     }
     setPage(next)
   }, [])
+  const openFocus = useCallback((taskTitle = '') => {
+    setFocusTaskTitle(taskTitle)
+    setPage('focus')
+  }, [])
 
   let screen
   if (!state.profile.hasAdopted) {
     screen = <main className="device-page device-page--onboarding"><OnboardingPage /></main>
   } else if (page === 'focus') {
-    screen = <main className="device-page device-page--focus"><FocusPage onBack={() => setPage('home')} /></main>
+    screen = <main className="device-page device-page--focus"><FocusPage onBack={() => setPage('home')} taskTitle={focusTaskTitle} /></main>
   } else {
     screen = <main className="device-page"><div className="app-layout"><div className="app-main">
       <div className="app-content" key={page}>
-        {page === 'home' && <HomePage onNavigate={onNavigate} onFocus={() => setPage('focus')} />}
-        {page === 'tasks' && <TasksPage />}
+        {page === 'home' && <HomePage onNavigate={onNavigate} onFocus={openFocus} />}
+        {page === 'tasks' && <TasksPage onBack={() => setPage('home')} onFocus={openFocus} />}
         {page === 'pet' && <PetPage onShop={onNavigate} />}
         {page === 'growth' && <GrowthPage onBack={() => setPage('pet')} />}
         {page === 'me' && <ProfilePage onGrowth={() => setPage('growth')} />}
         {page === 'shop' && <ShopPage wardrobe={shopMode === 'wardrobe'} onModeChange={setShopMode} />}
       </div>
-      <div className="mobile-nav"><NavBar active={page === 'shop' ? 'pet' : page === 'home' ? 'tasks' : page} onNavigate={onNavigate} /></div>
+      {page !== 'tasks' && <div className="mobile-nav"><NavBar active={page === 'shop' ? 'pet' : page === 'home' ? 'tasks' : page} onNavigate={onNavigate} /></div>}
     </div></div></main>
   }
 
   return <div className="device-stage"><div className="phone-canvas">
-    <div className="device-status" aria-label="手机状态栏"><span>08:11</span><div><Signal size={15} strokeWidth={2.8} /><Wifi size={15} strokeWidth={2.5} /><BatteryFull size={19} strokeWidth={2.2} /></div></div>
+    <div className="device-status" aria-label="手机状态栏"><span>08:11</span><div><Signal size={15} strokeWidth={2.8} /><Wifi size={15} strokeWidth={2.5} /><BatteryFull size={27} strokeWidth={2.2} /></div></div>
     {screen}
     {notice && <Toast key={notice} message={notice} onClose={dismiss} />}
   </div></div>
