@@ -756,8 +756,7 @@ body {
   isolation: isolate;
 }
 
-.home-scene > .home-greeting,
-.home-scene > .home-status {
+.home-scene > .home-greeting {
   display: none;
 }
 
@@ -873,66 +872,24 @@ body {
 
 .home-status {
   position: absolute;
-  top: 35px;
-  right: 14px;
+  top: 31px;
+  right: 16px;
   z-index: 2;
   display: grid;
-  width: 94px;
-  gap: 4px;
-  padding: 7px 6px;
-  border: 1px solid rgba(240, 218, 174, .72);
-  border-radius: 13px;
-  background: rgba(255, 252, 243, .78);
-  backdrop-filter: blur(5px);
-  transform: none;
+  width: 108px;
+  height: 168px;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
-.home-status > div {
-  display: grid;
-  grid-template-columns: 17px 1fr;
-  align-items: center;
-  gap: 3px 4px;
-}
-
-.home-status > div > span {
-  grid-row: span 2;
-  display: grid;
-  width: 17px;
-  height: 17px;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff0c6;
-  color: #d7a342;
-  font-size: 11px;
-}
-
-.home-status b,
-.home-status small {
-  overflow: hidden;
-  color: #78664b;
-  font-size: 8px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.home-status i {
-  grid-column: 2;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #f4e7cc;
-}
-
-.home-status i em {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #f8c84e;
-}
-
-.home-status small {
-  grid-column: 2;
+.home-status button {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .home-night-toggle {
@@ -953,7 +910,7 @@ body {
   border: 1px solid #f2ca57;
   border-bottom: 0;
   border-radius: 29px 29px 0 0;
-  background: rgba(255, 250, 235, .98);
+  background: #fff9e9;
   box-shadow: 0 -7px 24px rgba(118, 88, 39, .08);
 }
 
@@ -1563,10 +1520,13 @@ body {
   width: 100%;
   height: auto;
   object-fit: initial;
+  object-position: top;
 }
 
 .today-panel {
+  top: 404px;
   right: 0;
+  bottom: 0;
   left: 0;
   padding: 13px 22px max(10px, env(safe-area-inset-bottom));
   border-right: 0;
@@ -1668,6 +1628,7 @@ body {
 }
 
 .pet-room__actions--reference {
+  z-index: 3;
   right: 0;
   bottom: 0;
   left: 0;
@@ -1701,6 +1662,254 @@ body {
 
 .pet-room__actions--reference button:active > span {
   transform: scale(.94);
+}
+
+.shop-page {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff9e9;
+}
+
+.shop-reference-image {
+  position: absolute;
+  top: -44px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.shop-live-balance {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 22px;
+  display: grid;
+  width: 200px;
+  height: 40px;
+  place-items: center;
+  border-radius: 24px;
+  background: #fff9e9;
+}
+
+.shop-live-balance .balance {
+  border: 0;
+  background: #f7f0dd;
+  color: #3a3025;
+}
+
+.shop-page > :not(.shop-reference-image):not(.shop-reference-back):not(.shop-live-balance):not(.shop-reference-items):not(.shop-reference-tabs):not(.wardrobe-reference-items):not(.shop-purchase-overlay) {
+  display: none;
+}
+
+.shop-reference-back {
+  position: absolute;
+  z-index: 3;
+  top: 19px;
+  left: 13px;
+  display: grid;
+  width: 32px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 250, 232, .72);
+  color: #725a31;
+  cursor: pointer;
+}
+
+.shop-reference-items {
+  position: absolute;
+  top: 120px;
+  right: 2px;
+  left: 2px;
+  height: 435px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: auto;
+}
+
+.shop-reference-items button {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shop-purchase-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(37, 32, 24, .34);
+}
+
+.shop-purchase-dialog {
+  display: grid;
+  width: 74%;
+  min-height: 190px;
+  grid-template-columns: 94px 1fr;
+  align-items: center;
+  gap: 7px 13px;
+  padding: 21px 19px 17px;
+  border: 1px solid #e8c24e;
+  border-radius: 17px;
+  background: #fffefa;
+  box-shadow: 0 10px 28px rgba(70, 51, 20, .18);
+  color: #342c21;
+}
+
+.shop-purchase-dialog__art {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  grid-row: span 1;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff3cd;
+  font-size: 48px;
+}
+
+.shop-purchase-dialog__details {
+  display: grid;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.shop-purchase-dialog__details b {
+  font-size: 13px;
+}
+
+.shop-purchase-dialog__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-around;
+  padding-top: 5px;
+}
+
+.shop-purchase-dialog__actions button {
+  min-width: 92px;
+  height: 38px;
+  border: 1px solid #dcb746;
+  border-radius: 19px;
+  background: #ffd35c;
+  color: #624c16;
+  font-size: 14px;
+}
+
+.shop-reference-tabs {
+  position: absolute;
+  right: 5%;
+  bottom: 45px;
+  left: 5%;
+  display: grid;
+  height: 58px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.shop-reference-tabs button,
+.wardrobe-reference-items button {
+  border: 0;
+  background: transparent;
+}
+
+.shop-reference-tabs button {
+  color: transparent;
+  cursor: pointer;
+}
+
+.wardrobe-reference-items {
+  position: absolute;
+  right: 8px;
+  bottom: 18px;
+  left: 8px;
+  height: 90px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.wardrobe-reference-items button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid #d8bd73;
+  border-radius: 8px;
+  background: rgba(255, 254, 249, .88);
+  color: #463c2f;
+  cursor: pointer;
+}
+
+.wardrobe-reference-items button.is-selected {
+  border-color: #eab632;
+  background: rgba(255, 234, 166, .92);
+}
+
+.wardrobe-reference-items button > span {
+  font-size: 26px;
+}
+
+.wardrobe-reference-items button > i {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1b91f;
+  color: white;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.wardrobe-reference-items button > small {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 8px;
+}
+
+.wardrobe-reference-tabs {
+  position: absolute;
+  right: 8px;
+  bottom: 123px;
+  left: 8px;
+  display: grid;
+  height: 34px;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.wardrobe-reference-tabs button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wardrobe-reference-tabs button.is-selected {
+  border-radius: 7px;
+  background: rgba(255, 221, 86, .58);
+}
+
+.wardrobe-reference-wear {
+  position: absolute;
+  right: 16px;
+  bottom: 115px;
+  z-index: 2;
+  min-width: 84px;
+  height: 31px;
+  border: 0;
+  border-radius: 17px;
+  background: #ffca46;
+  color: #654d16;
+  font-size: 11px;
+  cursor: pointer;
 }
 
 .cat-bubble {
@@ -1844,12 +2053,72 @@ body {
   user-select: none;
 }
 
-.growth-page > :not(.reference-screen__image):not(.reference-screen__hotspots),
+.growth-page > :not(.reference-screen__image):not(.reference-screen__hotspots):not(.growth-live-profile),
 .profile-page > :not(.reference-screen__image):not(.reference-screen__hotspots) {
   position: relative;
   z-index: 2;
   opacity: 0;
   pointer-events: none;
+}
+
+.growth-live-profile {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  width: 40%;
+  height: 145px;
+  align-content: center;
+  gap: 12px;
+  padding: 0 10px;
+  color: #735412;
+  pointer-events: none;
+  transform: translateY(22px);
+}
+
+.growth-live-profile__cat {
+  display: none;
+}
+
+.growth-live-profile__details {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.growth-live-profile__details > b {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.growth-live-profile__details > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.growth-live-profile__details > span small {
+  font-size: 10px;
+}
+
+.growth-live-profile__details > i {
+  height: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .72);
+}
+
+.growth-live-profile__details > i em {
+  display: block;
+  height: 100%;
+  background: #eeae19;
+}
+
+.growth-live-profile__details > .growth-live-profile__note {
+  color: #98751e;
+  font-size: 10px;
 }
 
 .reference-screen__hotspots {
@@ -1888,21 +2157,11 @@ body {
   height: 64px;
 }
 
-.reference-hotspot--growth-1,
-.reference-hotspot--growth-2,
-.reference-hotspot--growth-3,
-.reference-hotspot--growth-4,
-.reference-hotspot--growth-5 {
-  left: 72px;
-  width: 245px;
-  height: 55px;
-}
-
-.reference-hotspot--growth-1 { top: 166px; }
-.reference-hotspot--growth-2 { top: 259px; }
-.reference-hotspot--growth-3 { top: 352px; }
-.reference-hotspot--growth-4 { top: 445px; }
-.reference-hotspot--growth-5 { top: 538px; }
+.reference-hotspot--growth-1 { top: 244px; left: 33%; width: 36%; height: 70px; }
+.reference-hotspot--growth-2 { top: 329px; left: 20%; width: 35%; height: 75px; }
+.reference-hotspot--growth-3 { top: 407px; left: 46%; width: 48%; height: 95px; }
+.reference-hotspot--growth-4 { top: 505px; left: 23%; width: 34%; height: 72px; }
+.reference-hotspot--growth-5 { top: 585px; left: 43%; width: 33%; height: 73px; }
 
 .device-page--onboarding {
   flex: 1;

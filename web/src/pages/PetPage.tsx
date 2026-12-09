@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Brush, Heart, Moon, ShoppingBasket, Sparkles, Sun, Utensils, Waves } from 'lucide-react'
+import { Brush, Heart, Moon, ShoppingBasket, Sparkles, Sun, Utensils, Waves, X } from 'lucide-react'
 import { cats, items } from '../domain/catalog'
 import { useGame } from '../store/GameStore'
 import { Balance, Button, CatImage } from '../components/UI'
@@ -9,9 +9,10 @@ export default function PetPage({ onShop }: { onShop: (page: string) => void }) 
   const [bubble, setBubble] = useState('')
   const [category, setCategory] = useState('快餐')
   const [showInventory, setShowInventory] = useState(false)
+  const [showMood, setShowMood] = useState(false)
   const cat = cats.find((entry) => entry.id === state.profile.catType) ?? cats[0]
   const available = items.filter((item) => item.category === category && (state.inventory[item.id] ?? 0) > 0)
-  const reactCat = () => { setBubble('呼噜呼噜～'); window.setTimeout(() => setBubble(''), 2400) }
+  const reactCat = (message = '呼噜呼噜～') => { setBubble(message); window.setTimeout(() => setBubble(''), 2400) }
   return <div className={`page pet-page ${state.profile.isNight ? 'pet-page--night' : ''}`}>
     <section className={`pet-room ${state.profile.isNight ? 'pet-room--night' : ''}`}>
       <img className="pet-room__scene" src={`${import.meta.env.BASE_URL}assets/room-scene-reference.png`} alt="猫咪趴在温暖的小屋里" /><div className="pet-room__veil" />
@@ -19,15 +20,22 @@ export default function PetPage({ onShop }: { onShop: (page: string) => void }) 
       <button className="pet-room__reference-link pet-room__reference-link--wardrobe" aria-label="打开装扮" onClick={() => onShop('wardrobe')}><span>✧</span>装扮</button>
       <button className="pet-room__reference-link pet-room__reference-link--shop" aria-label="打开商店" onClick={() => onShop('shop')}><span>▤</span>商店</button>
       {bubble && <div className="cat-bubble">{bubble}</div>}
-      <button className="pet-room__cat-button" onClick={reactCat} aria-label={`摸摸${state.profile.catName}`}><CatImage image={cat.image} alt={state.profile.catName} className={`pet-room__cat ${state.profile.isNight ? 'pet-room__cat--sleep' : ''}`} />{state.profile.equippedItem && <span className="pet-room__wear">{items.find((item) => item.id === state.profile.equippedItem)?.emoji}</span>}</button>
+      <button className="pet-room__cat-button" onClick={() => reactCat()} aria-label={`摸摸${state.profile.catName}`}><CatImage image={cat.image} alt={state.profile.catName} className={`pet-room__cat ${state.profile.isNight ? 'pet-room__cat--sleep' : ''}`} />{state.profile.equippedItem && <span className="pet-room__wear">{items.find((item) => item.id === state.profile.equippedItem)?.emoji}</span>}</button>
       <div className="pet-room__name"><b>{state.profile.catName}</b><span>{cat.name} · {cat.tag}</span></div>
       <div className="pet-room__actions pet-room__actions--reference">
-        <button onClick={reactCat}><span><Heart size={19} fill="currentColor" /></span>心情</button>
+        <button onClick={() => setShowMood(true)}><span><Heart size={19} fill="currentColor" /></span>心情</button>
         <button onClick={() => { setCategory('快餐'); setShowInventory(true) }}><span><Utensils size={19} /></span>饥饿</button>
         <button onClick={() => { setCategory('清洁'); setShowInventory(true) }}><span><Brush size={19} /></span>清洁</button>
-        <button onClick={toggleNight}><span>{state.profile.isNight ? <Sun size={19} /> : <Waves size={19} />}</span>睡眠</button>
+        <button onClick={() => { toggleNight(); reactCat(state.profile.isNight ? '醒来啦，精神满满！' : '晚安，陪我一起休息吧～') }}><span>{state.profile.isNight ? <Sun size={19} /> : <Waves size={19} />}</span>睡眠</button>
       </div>
     </section>
+    {showMood && <div className="inventory-sheet-backdrop" onClick={() => setShowMood(false)}><section className="inventory-sheet pet-mood-sheet" role="dialog" aria-modal="true" aria-label="猫咪状态" onClick={(event) => event.stopPropagation()}>
+      <div className="pet-inventory-head"><div><span className="eyebrow">今天的陪伴状态</span><h2>{state.profile.catName}现在感觉怎么样？</h2></div><button className="icon-button" aria-label="关闭状态" onClick={() => setShowMood(false)}><X size={18} /></button></div>
+      <div className="pet-mood-sheet__status"><span><Heart size={17} fill="currentColor" /> 心情</span><b>{state.profile.mood}</b></div>
+      <div className="pet-mood-sheet__status"><span>成长等级</span><b>Lv.{Math.floor(state.profile.growth / 20) + 1} · {state.profile.growth % 20}/20 成长值</b></div>
+      <div className="pet-mood-sheet__status"><span>一起完成</span><b>{state.profile.completedTasks} 个任务</b></div>
+      <Button onClick={() => { setShowMood(false); reactCat(`${state.profile.catName}开心地蹭了蹭你～`) }}>摸摸 {state.profile.catName}</Button>
+    </section></div>}
     {showInventory && <div className="inventory-sheet-backdrop" onClick={() => setShowInventory(false)}><section className="inventory-sheet" onClick={(event) => event.stopPropagation()}>
       <div className="pet-inventory-head"><div><span className="eyebrow">背包里的小心意</span><h2>陪 {state.profile.catName} 玩一会儿</h2></div><Button variant="quiet" onClick={() => onShop('shop')}><ShoppingBasket size={15} /> 商店</Button></div>
       <div className="pet-category-tabs">{['快餐', '玩具', '清洁'].map((entry) => <button key={entry} onClick={() => setCategory(entry)} className={category === entry ? 'is-selected' : ''}><span>{entry === '快餐' ? '🥣' : entry === '玩具' ? '🧶' : '🪮'}</span>{entry}</button>)}<button onClick={() => onShop('wardrobe')}><span>👒</span>装扮</button></div>

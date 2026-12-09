@@ -48,10 +48,10 @@ describe('MaoMemento game rules', () => {
     expect(state.inventory.hat).toBe(1)
     expect(state.profile.equippedItem).toBe('hat')
 
-    state = gameReducer(state, { type: 'shop/purchase', itemId: 'fish', transactionId: 'p2', now })
-    expect(state.profile.coins).toBe(52)
-    state = gameReducer(state, { type: 'shop/use', itemId: 'fish', now })
-    expect(state.inventory.fish).toBe(0)
+    state = gameReducer(state, { type: 'shop/purchase', itemId: 'lemon', transactionId: 'p2', now })
+    expect(state.profile.coins).toBe(35)
+    state = gameReducer(state, { type: 'shop/use', itemId: 'lemon', now })
+    expect(state.inventory.lemon).toBe(0)
   })
 
   it('rejects purchases that exceed the shared wallet balance', () => {

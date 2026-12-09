@@ -32,8 +32,12 @@ Profile, tasks, focus sessions, wallet, inventory, and reward claims are saved i
 To start over, open the browser developer console on the app and run:
 
 ```js
-localStorage.removeItem('maomemento-game-v1')
+localStorage.removeItem('mao-memento.web.v1')
 location.reload()
 ```
 
 The app then returns to cat adoption. No account or server sync is required.
+
+## Verification
+
+From `web/`, run `pnpm test` for the game rule tests and `pnpm build` for the production TypeScript and Vite build.

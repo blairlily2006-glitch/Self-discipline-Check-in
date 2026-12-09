@@ -2,15 +2,28 @@ import { useState } from 'react'
 import { Check, Gift, Lock, Sparkles } from 'lucide-react'
 import { useGame } from '../store/GameStore'
 import { unlockedGrowth } from '../domain/game'
-import { Button, PageHeading } from '../components/UI'
+import { Button, CatImage, PageHeading } from '../components/UI'
+import { cats } from '../domain/catalog'
 
 export default function GrowthPage({ onBack }: { onBack: () => void }) {
   const { state, claimGrowthReward } = useGame()
   const [opened, setOpened] = useState(false)
   const unlocked = unlockedGrowth(state.profile.growth)
   const nodes = [1, 2, 3, 4, 5]
+  const cat = cats.find((entry) => entry.id === state.profile.catType) ?? cats[0]
+  const level = Math.floor(state.profile.growth / 20) + 1
+  const progress = state.profile.growth % 20
   return <div className="page growth-page">
     <img className="reference-screen__image" src={`${import.meta.env.BASE_URL}assets/reference/ref-growth.png`} alt="" aria-hidden="true" />
+    <section className="growth-live-profile" aria-label="当前成长状态">
+      <CatImage image={cat.image} alt={state.profile.catName} className="growth-live-profile__cat" />
+      <div className="growth-live-profile__details">
+        <b>{state.profile.nickname}</b>
+        <span>Lv.{level}<small>{progress}/20</small></span>
+        <i><em style={{ width: `${progress / 20 * 100}%` }} /></i>
+        <span className="growth-live-profile__note">{state.profile.catName}已成长 {state.profile.growth} 点</span>
+      </div>
+    </section>
     <div className="reference-screen__hotspots">
       <button className="reference-hotspot reference-hotspot--back" aria-label="返回宠物房间" onClick={onBack} />
       {nodes.map((node, index) => {

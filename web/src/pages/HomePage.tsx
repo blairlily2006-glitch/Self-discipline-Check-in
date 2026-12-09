@@ -20,7 +20,7 @@ export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: s
   const completedToday = todayTasks.filter((task) => task.completedAt !== null).length
   return <div className="page home-page">
     <section className={`home-scene ${profile.isNight ? 'home-scene--night' : ''}`}>
-      <img className="home-scene__backdrop" src={`${import.meta.env.BASE_URL}assets/home-scene-reference.png`} alt="猫咪在温暖的小屋里向你打招呼" />
+      <img className="home-scene__backdrop" src={`${import.meta.env.BASE_URL}assets/reference/ref-home.png`} alt="猫咪在温暖的小屋里向你打招呼" />
       <div className="home-scene__wash" />
       <header className="home-greeting">
         <div className="home-greeting__copy"><span>和猫咪一起慢慢成长</span><h1>Hi，{profile.nickname}！</h1><p>今天也要加油呀 <span>☺</span></p></div>
@@ -31,7 +31,7 @@ export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: s
         {profile.equippedItem && <span>{items.find((item) => item.id === profile.equippedItem)?.emoji}</span>}
       </button>
       <div className="home-status" aria-label="猫咪状态">
-        {[['心情', profile.mood, '☺'], ['饥饿', '状态不错', '◉'], ['清洁', '干净清爽', '✦']].map(([label, value, icon], index) => <div key={label}><span>{icon}</span><b>{label}</b><i><em style={{ width: `${[76, 62, 84][index]}%` }} /></i><small>{value}</small></div>)}
+        {['心情', '饥饿', '清洁'].map((label) => <button key={label} aria-label={`查看${label}状态`} onClick={() => onNavigate('pet')} />)}
       </div>
       <button className="home-night-toggle" onClick={toggleNight} aria-label={profile.isNight ? '切换白天' : '切换夜晚'}>{profile.isNight ? <Sun size={16} /> : <Moon size={16} />}</button>
       <section className="today-panel">
