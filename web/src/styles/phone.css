@@ -2163,6 +2163,96 @@ body {
 .reference-hotspot--growth-4 { top: 505px; left: 23%; width: 34%; height: 72px; }
 .reference-hotspot--growth-5 { top: 585px; left: 43%; width: 33%; height: 73px; }
 
+/* Keep the reference artwork as a visual guide while the live screens remain
+   the source of truth for navigation, inventory, and growth state. */
+.home-page .today-panel {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+.home-page .today-panel > * {
+  pointer-events: auto;
+}
+
+.pet-room__reference-link,
+.pet-room__actions--reference,
+.pet-room__actions--reference button {
+  pointer-events: auto;
+}
+
+.pet-room__actions--reference {
+  z-index: 8;
+}
+
+.shop-page > .shop-reference-image {
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shop-page > .shop-reference-items,
+.shop-page > .shop-reference-tabs,
+.shop-page > .wardrobe-reference-tabs,
+.shop-page > .wardrobe-reference-items,
+.shop-page > .wardrobe-reference-wear {
+  z-index: 4;
+}
+
+.shop-page > .shop-purchase-overlay {
+  z-index: 20;
+}
+
+.shop-page > :not(.shop-reference-image):not(.shop-reference-back):not(.shop-live-balance):not(.shop-reference-items):not(.shop-reference-tabs):not(.wardrobe-reference-items):not(.shop-purchase-overlay):not(.wardrobe-reference-tabs):not(.wardrobe-reference-wear) {
+  display: none;
+}
+
+.shop-page > .shop-live-balance {
+  display: grid;
+}
+
+.shop-page > .shop-reference-back {
+  top: 12px;
+  left: 9px;
+  z-index: 12;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  color: #4b3b2c;
+}
+
+.shop-page > .page-heading {
+  padding-left: 36px;
+}
+
+.growth-live-profile {
+  z-index: 5;
+  top: 25px;
+  left: 26px;
+  display: grid;
+  width: calc(100% - 52px);
+  height: 181px;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #e9b936;
+  border-radius: 22px;
+  background: #ffe9ad;
+  box-sizing: border-box;
+  transform: none;
+}
+
+.growth-live-profile__cat {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fffdf7;
+}
+
 .device-page--onboarding {
   flex: 1;
   background: #fff8e8;
