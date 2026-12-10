@@ -16,6 +16,7 @@ export default function App() {
   const { notice, dismiss } = useGameNotice()
   const [page, setPage] = useState('home')
   const [shopMode, setShopMode] = useState<'shop' | 'wardrobe'>('shop')
+  const [petView, setPetView] = useState('room')
   const [focusTaskTitle, setFocusTaskTitle] = useState('')
   useEffect(() => {
     const updateScale = () => {
@@ -28,8 +29,14 @@ export default function App() {
   }, [])
   const onNavigate = useCallback((next: string) => {
     if (next === 'shop' || next === 'wardrobe') {
+      setPetView('room')
       setShopMode(next)
       setPage('shop')
+      return
+    }
+    if (['mood', 'hunger', 'cleaning', 'sleep'].includes(next)) {
+      setPetView(next)
+      setPage('pet')
       return
     }
     setPage(next)
@@ -49,7 +56,7 @@ export default function App() {
       <div className="app-content" key={page}>
         {page === 'home' && <HomePage onNavigate={onNavigate} onFocus={openFocus} />}
         {page === 'tasks' && <TasksPage onBack={() => setPage('home')} onFocus={openFocus} />}
-        {page === 'pet' && <PetPage onShop={onNavigate} />}
+        {page === 'pet' && <PetPage view={petView} onViewChange={setPetView} onShop={onNavigate} />}
         {page === 'growth' && <GrowthPage onBack={() => setPage('pet')} />}
         {page === 'me' && <ProfilePage onGrowth={() => setPage('growth')} />}
         {page === 'shop' && <ShopPage wardrobe={shopMode === 'wardrobe'} onModeChange={setShopMode} onBack={() => setPage('pet')} />}

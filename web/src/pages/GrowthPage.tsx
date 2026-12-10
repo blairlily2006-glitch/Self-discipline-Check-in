@@ -14,32 +14,8 @@ export default function GrowthPage({ onBack }: { onBack: () => void }) {
   const level = Math.floor(state.profile.growth / 20) + 1
   const progress = state.profile.growth % 20
   return <div className="page growth-page">
-    <img className="reference-screen__image" src={`${import.meta.env.BASE_URL}assets/reference/ref-growth.png`} alt="" aria-hidden="true" />
-    <section className="growth-live-profile" aria-label="当前成长状态">
-      <CatImage image={cat.image} alt={state.profile.catName} className="growth-live-profile__cat" />
-      <div className="growth-live-profile__details">
-        <b>{state.profile.nickname}</b>
-        <span>Lv.{level}<small>{progress}/20</small></span>
-        <i><em style={{ width: `${progress / 20 * 100}%` }} /></i>
-        <span className="growth-live-profile__note">{state.profile.catName}已成长 {state.profile.growth} 点</span>
-      </div>
-    </section>
-    <div className="reference-screen__hotspots">
-      <button className="reference-hotspot reference-hotspot--back" aria-label="返回宠物房间" onClick={onBack} />
-      {nodes.map((node, index) => {
-        const isUnlocked = node <= unlocked
-        const claimed = state.claimedGrowth.includes(node)
-        return <button
-          key={node}
-          className={`reference-hotspot reference-hotspot--growth-${index + 1}`}
-          aria-label={claimed ? `成长奖励${node}已领取` : isUnlocked ? `领取成长奖励${node}` : `成长奖励${node}未解锁`}
-          disabled={!isUnlocked || claimed}
-          onClick={() => { claimGrowthReward(node); setOpened(true) }}
-        />
-      })}
-    </div>
     <PageHeading eyebrow="GROW TOGETHER" title="成长旅程" subtitle="每一次努力，都在悄悄变成新的风景。" right={<Button variant="quiet" onClick={onBack}>回到小屋 →</Button>} />
-    <section className="growth-summary"><div className="growth-summary__cat">🐱</div><div><span>和{state.profile.catName}的成长值</span><b>{state.profile.growth}<small> EXP</small></b></div><div className="growth-summary__progress"><div className="growth-mini__track"><i style={{ width: `${state.profile.growth % 20 / 20 * 100}%` }} /></div><small>距离下一份礼物还差 {20 - state.profile.growth % 20} 点</small></div></section>
+    <section className="growth-summary"><div className="growth-summary__cat"><CatImage image={cat.image} alt={state.profile.catName} /></div><div><span>和{state.profile.catName}的成长值 · Lv.{level}</span><b>{state.profile.growth}<small> EXP</small></b></div><div className="growth-summary__progress"><div className="growth-mini__track"><i style={{ width: `${progress / 20 * 100}%` }} /></div><small>距离下一级还差 {20 - progress} 点</small></div></section>
     <div className="journey-path">{nodes.map((node, index) => {
       const isUnlocked = node <= unlocked
       const claimed = state.claimedGrowth.includes(node)

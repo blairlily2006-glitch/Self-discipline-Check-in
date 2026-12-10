@@ -8,34 +8,24 @@ export default function ShopPage({ wardrobe = false, onModeChange, onBack }: { w
   const { state, purchase, useItem } = useGame()
   const [category, setCategory] = useState(wardrobe ? '所有' : '快餐')
   const [selectedItem, setSelectedItem] = useState('')
-  const [wardrobeSelection, setWardrobeSelection] = useState('')
   useEffect(() => {
     setCategory(wardrobe ? '所有' : '快餐')
     setSelectedItem('')
-    setWardrobeSelection('')
   }, [wardrobe])
   const visible = items.filter((item) => wardrobe
     ? item.category === '装扮' && (category === '所有' || item.category === category)
     : item.category === category)
   const selected = items.find((item) => item.id === selectedItem)
   const referenceImage = wardrobe ? 'ref-pet-16.png' : `ref-pet-${category === '清洁' ? '18' : category === '玩具' ? '19' : '17'}.png`
-  const wardrobeItem = items.find((item) => item.id === wardrobeSelection)
   return <div className={`page shop-page ${wardrobe ? 'shop-page--wardrobe' : ''}`}>
     <img className="shop-reference-image" src={`${import.meta.env.BASE_URL}assets/reference/${referenceImage}`} alt="" aria-hidden="true" />
     <button className="shop-reference-back" aria-label="返回宠物房" onClick={onBack}><ArrowLeft size={23} /></button>
-    <div className="shop-live-balance"><Balance coins={state.profile.coins} /></div>
+    {!wardrobe && <div className="shop-live-balance"><Balance coins={state.profile.coins} /></div>}
     {!wardrobe && !selected && <div className="shop-reference-items">{visible.map((item, index) => <button key={item.id} aria-label={`${item.name}，${item.price}金币`} onClick={() => setSelectedItem(item.id)} style={{ gridColumn: `${index % 3 + 1}`, gridRow: `${Math.floor(index / 3) + 1}` }} />)}</div>}
-    {wardrobe && <>
-      <div className="wardrobe-reference-tabs">{['装扮', '帽子', '鞋子', '配饰', '眼镜', '收藏'].map((entry, index) => <button key={entry} aria-label={`选择${entry}分类`} className={index === 1 ? 'is-selected' : ''} onClick={() => setWardrobeSelection(visible[0]?.id ?? '')} />)}</div>
-      <div className="wardrobe-reference-items">{[0, 1, 2, 3].map((index) => {
-        const item = visible[index]
-        return <button key={item?.id ?? index} aria-label={item ? `预览${item.name}` : '暂无装扮'} disabled={!item} className={item && wardrobeSelection === item.id ? 'is-selected' : ''} onClick={() => item && setWardrobeSelection(item.id)}>{item && <><span>{item.emoji}</span>{(state.inventory[item.id] ?? 0) > 0 && <i>✓</i>}{state.inventory[item.id] === 0 && <small>🪙 {item.price}</small>}</>}</button>
-      })}</div>
-      {wardrobeItem && <button className="wardrobe-reference-wear" aria-label={(state.inventory[wardrobeItem.id] ?? 0) > 0 ? `装备${wardrobeItem.name}` : `购买${wardrobeItem.name}`} onClick={() => {
-        if ((state.inventory[wardrobeItem.id] ?? 0) > 0) useItem(wardrobeItem.id)
-        else setSelectedItem(wardrobeItem.id)
-      }}>{(state.inventory[wardrobeItem.id] ?? 0) > 0 ? (state.profile.equippedItem === wardrobeItem.id ? '正在使用' : '换上') : `🪙 ${wardrobeItem.price}`}</button>}
-    </>}
+    {wardrobe && <div className="wardrobe-reference-items">{items.filter((item) => item.category === '装扮').slice(0, 4).map((item) => <button key={item.id} aria-label={`${item.name}${(state.inventory[item.id] ?? 0) > 0 ? '，装备' : `，${item.price}金币`}`} onClick={() => {
+      if ((state.inventory[item.id] ?? 0) > 0) useItem(item.id)
+      else setSelectedItem(item.id)
+    }} />)}</div>}
     {!wardrobe && <div className="shop-reference-tabs">{['快餐', '清洁', '玩具'].map((entry) => <button key={entry} aria-label={`切换${entry}分类`} onClick={() => setCategory(entry)} />)}</div>}
     {selected && <div className="shop-purchase-overlay" role="presentation">
       <section className="shop-purchase-dialog" role="dialog" aria-modal="true" aria-label={`购买${selected.name}`}>
