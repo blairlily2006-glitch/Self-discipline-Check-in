@@ -1,4 +1,4 @@
-import type { CatalogItem, CatType } from './types'
+import type { CatalogItem, CatType, WearableCategory } from './types'
 
 export const cats: { id: CatType; name: string; image: string; tag: string }[] = [
   { id: 'black-white', name: '奶牛猫', image: `${import.meta.env.BASE_URL}assets/cat-black-white.png`, tag: '活泼好奇' },
@@ -37,10 +37,17 @@ export const items: CatalogItem[] = [
   { id: 'track-toy', name: '轨道滚珠玩具', category: '玩具', price: 80, emoji: '🔵', description: '追逐滚珠玩具', effect: '玩得好开心' },
   { id: 'tunnel', name: '猫隧道', category: '玩具', price: 80, emoji: '🟣', description: '钻进隧道探险', effect: '玩得好开心' },
   { id: 'vine-ball', name: '藤编球', category: '玩具', price: 80, emoji: '🧶', description: '天然藤编的小球', effect: '玩得好开心' },
-  { id: 'hat', name: '小黄帽', category: '装扮', price: 40, emoji: '👒', description: '一顶可爱的小帽子', effect: '换上新装扮啦' },
+  { id: 'pants-denim', name: '牛仔背带裤', category: '裤子', price: 70, emoji: '👖', description: '软软的牛仔背带裤', effect: '换上新装扮啦' },
+  { id: 'top-sweater', name: '奶油毛衣', category: '上衣', price: 80, emoji: '🧥', description: '暖呼呼的奶油色毛衣', effect: '换上新装扮啦' },
+  { id: 'shoes-bow', name: '蝴蝶结鞋', category: '鞋子', price: 55, emoji: '🎀', description: '走起路来轻轻响', effect: '换上新装扮啦' },
+  { id: 'eyes-star', name: '星星眼镜', category: '眼睛', price: 4, currency: 'diamonds', emoji: '⭐', description: '闪闪发亮的小眼睛', effect: '换上新装扮啦' },
+  { id: 'lashes-soft', name: '软萌睫毛', category: '睫毛', price: 3, currency: 'diamonds', emoji: '✨', description: '轻轻一眨就很可爱', effect: '换上新装扮啦' },
+  { id: 'hat', name: '小黄帽', category: '帽子', price: 40, emoji: '👒', description: '一顶可爱的小帽子', effect: '换上新装扮啦' },
+  { id: 'hat-flower', name: '小花帽', category: '帽子', price: 6, currency: 'diamonds', emoji: '🌼', description: '春天一样的小花帽', effect: '换上新装扮啦' },
 ]
 
-export const itemCategories = ['快餐', '玩具', '清洁', '装扮'] as const
+export const itemCategories = ['快餐', '清洁', '玩具'] as const
+export const wearableCategories: WearableCategory[] = ['裤子', '上衣', '鞋子', '眼睛', '睫毛', '帽子']
 
 export function defaultCatName(catType: CatType) {
   return catType === 'ginger' || catType === 'orange-white' ? '团子' : catType === 'black-white' || catType === 'tuxedo' ? '芝麻' : '奶糖'

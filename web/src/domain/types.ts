@@ -1,5 +1,6 @@
 export type CatType = 'black-white' | 'gray' | 'calico' | 'tuxedo' | 'orange-white' | 'ginger'
-export type ItemCategory = '快餐' | '玩具' | '清洁' | '装扮'
+export type WearableCategory = '裤子' | '上衣' | '鞋子' | '眼睛' | '睫毛' | '帽子'
+export type ItemCategory = '快餐' | '玩具' | '清洁' | WearableCategory
 
 export interface Profile {
   nickname: string
@@ -7,10 +8,15 @@ export interface Profile {
   catType: CatType
   hasAdopted: boolean
   coins: number
+  diamonds: number
   growth: number
   completedTasks: number
   totalFocusSeconds: number
+  streakDays: number
+  lastActivityDate: string
   mood: string
+  equippedItems: Partial<Record<WearableCategory, string>>
+  /** Kept for migration from the first web prototype. */
   equippedItem: string
   isNight: boolean
 }
@@ -79,6 +85,7 @@ export interface CatalogItem {
   name: string
   category: ItemCategory
   price: number
+  currency?: 'coins' | 'diamonds'
   emoji: string
   description: string
   effect: string

@@ -28,7 +28,7 @@ export default function HomePage({ onNavigate, onFocus }: { onNavigate: (page: s
       </header>
       <button className="home-cat" onClick={() => onNavigate('pet')} aria-label={`去看看${profile.catName}`}>
         <CatImage image={cat.image} alt={profile.catName} />
-        {profile.equippedItem && <span>{items.find((item) => item.id === profile.equippedItem)?.emoji}</span>}
+        {Object.values(profile.equippedItems).map((itemId) => <span key={itemId}>{items.find((item) => item.id === itemId)?.emoji}</span>)}
       </button>
       <div className="home-status" aria-label="猫咪状态">
         {['心情', '饥饿', '清洁'].map((label) => <button key={label} aria-label={`查看${label}状态`} onClick={() => onNavigate('pet')} />)}

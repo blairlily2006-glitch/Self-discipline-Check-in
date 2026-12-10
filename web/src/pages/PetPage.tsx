@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, Brush, Heart, Moon, ShoppingBasket, Sparkles, Sun, Utensils, Waves, X } from 'lucide-react'
 import { cats, items } from '../domain/catalog'
+import { levelProgress } from '../domain/game'
 import { useGame } from '../store/GameStore'
 import { Balance, Button, CatImage } from '../components/UI'
 
@@ -42,7 +43,7 @@ export default function PetPage({ view, onViewChange, onShop }: { view: string; 
       <button className="pet-room__reference-link pet-room__reference-link--wardrobe" aria-label="打开装扮" onClick={() => onShop('wardrobe')}><span>✧</span>装扮</button>
       <button className="pet-room__reference-link pet-room__reference-link--shop" aria-label="打开商店" onClick={() => onShop('shop')}><span>▤</span>商店</button>
       {bubble && <div className="cat-bubble">{bubble}</div>}
-      <button className="pet-room__cat-button" onClick={() => reactCat()} aria-label={`摸摸${state.profile.catName}`}><CatImage image={cat.image} alt={state.profile.catName} className={`pet-room__cat ${state.profile.isNight ? 'pet-room__cat--sleep' : ''}`} />{state.profile.equippedItem && <span className="pet-room__wear">{items.find((item) => item.id === state.profile.equippedItem)?.emoji}</span>}</button>
+      <button className="pet-room__cat-button" onClick={() => reactCat()} aria-label={`摸摸${state.profile.catName}`}><CatImage image={cat.image} alt={state.profile.catName} className={`pet-room__cat ${state.profile.isNight ? 'pet-room__cat--sleep' : ''}`} />{Object.values(state.profile.equippedItems).map((itemId) => <span key={itemId} className="pet-room__wear">{items.find((item) => item.id === itemId)?.emoji}</span>)}</button>
       <div className="pet-room__name"><b>{state.profile.catName}</b><span>{cat.name} · {cat.tag}</span></div>
       <div className="pet-room__actions pet-room__actions--reference">
         <button onClick={() => { setCategory('玩具'); onViewChange('mood') }}><span><Heart size={19} fill="currentColor" /></span>心情</button>
@@ -54,7 +55,7 @@ export default function PetPage({ view, onViewChange, onShop }: { view: string; 
     {showMood && <div className="inventory-sheet-backdrop" onClick={() => setShowMood(false)}><section className="inventory-sheet pet-mood-sheet" role="dialog" aria-modal="true" aria-label="猫咪状态" onClick={(event) => event.stopPropagation()}>
       <div className="pet-inventory-head"><div><span className="eyebrow">今天的陪伴状态</span><h2>{state.profile.catName}现在感觉怎么样？</h2></div><button className="icon-button" aria-label="关闭状态" onClick={() => setShowMood(false)}><X size={18} /></button></div>
       <div className="pet-mood-sheet__status"><span><Heart size={17} fill="currentColor" /> 心情</span><b>{state.profile.mood}</b></div>
-      <div className="pet-mood-sheet__status"><span>成长等级</span><b>Lv.{Math.floor(state.profile.growth / 20) + 1} · {state.profile.growth % 20}/20 成长值</b></div>
+      <div className="pet-mood-sheet__status"><span>成长等级</span><b>Lv.{levelProgress(state.profile.growth).level} · {state.profile.growth} EXP</b></div>
       <div className="pet-mood-sheet__status"><span>一起完成</span><b>{state.profile.completedTasks} 个任务</b></div>
       <Button onClick={() => { setShowMood(false); reactCat(`${state.profile.catName}开心地蹭了蹭你～`) }}>摸摸 {state.profile.catName}</Button>
     </section></div>}
@@ -62,7 +63,7 @@ export default function PetPage({ view, onViewChange, onShop }: { view: string; 
       <div className="pet-inventory-head"><div><span className="eyebrow">背包里的小心意</span><h2>陪 {state.profile.catName} 玩一会儿</h2></div><Button variant="quiet" onClick={() => onShop('shop')}><ShoppingBasket size={15} /> 商店</Button></div>
       <div className="pet-category-tabs">{['快餐', '玩具', '清洁'].map((entry) => <button key={entry} onClick={() => setCategory(entry)} className={category === entry ? 'is-selected' : ''}><span>{entry === '快餐' ? '🥣' : entry === '玩具' ? '🧶' : '🪮'}</span>{entry}</button>)}<button onClick={() => onShop('wardrobe')}><span>👒</span>装扮</button></div>
       {available.length ? <div className="pet-items">{available.map((item) => <button className="pet-item" key={item.id} onClick={() => { useItem(item.id); setBubble(`${state.profile.catName}${item.effect}`); window.setTimeout(() => setBubble(''), 2400) }}><span>{item.emoji}</span><b>{item.name}</b><small>还有 {state.inventory[item.id]} 个</small></button>)}</div> : <button className="pet-empty" onClick={() => onShop('shop')}><Sparkles size={16} /><span>这里还没有道具，去商店挑一件吧。</span><span className="pet-empty__link">逛商店 →</span></button>}
-      <div className="pet-level"><div><span>Lv.{Math.floor(state.profile.growth / 20) + 1}</span></div><div className="growth-mini__track"><i style={{ width: `${state.profile.growth % 20 / 20 * 100}%` }} /></div><small>{state.profile.growth % 20} / 20</small></div>
+      <div className="pet-level"><div><span>Lv.{levelProgress(state.profile.growth).level}</span></div><div className="growth-mini__track"><i style={{ width: `${levelProgress(state.profile.growth).progress}%` }} /></div><small>{state.profile.growth} EXP</small></div>
       <button className="inventory-sheet__close" onClick={() => setShowInventory(false)}>收起来</button>
     </section></div>}
   </div>

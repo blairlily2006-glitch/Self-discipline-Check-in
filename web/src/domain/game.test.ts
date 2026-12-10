@@ -10,8 +10,8 @@ describe('MaoMemento game rules', () => {
     state = gameReducer(state, { type: 'task/complete', id: 't1', now })
     state = gameReducer(state, { type: 'task/complete', id: 't1', now: now + 1 })
 
-    expect(state.profile.coins).toBe(38)
-    expect(state.profile.growth).toBe(5)
+    expect(state.profile.coins).toBe(140)
+    expect(state.profile.growth).toBe(10)
     expect(state.ledger).toHaveLength(1)
   })
 
@@ -28,14 +28,14 @@ describe('MaoMemento game rules', () => {
     let state = gameReducer(createInitialState(), { type: 'focus/start', id: 'f1', plannedSeconds: 300, taskTitle: '阅读', now })
     state = gameReducer(state, { type: 'focus/finish', id: 'f1', interrupted: false, now: now + 300_000 })
     state = gameReducer(state, { type: 'focus/finish', id: 'f1', interrupted: false, now: now + 310_000 })
-    expect(state.profile.coins).toBe(35)
-    expect(state.profile.growth).toBe(3)
+    expect(state.profile.coins).toBe(130)
+    expect(state.profile.growth).toBe(5)
     expect(state.profile.totalFocusSeconds).toBe(300)
     expect(state.ledger).toHaveLength(1)
 
     state = gameReducer(state, { type: 'focus/start', id: 'f2', plannedSeconds: 300, taskTitle: '写作', now: now + 400_000 })
     state = gameReducer(state, { type: 'focus/finish', id: 'f2', interrupted: true, now: now + 450_000 })
-    expect(state.profile.coins).toBe(35)
+    expect(state.profile.coins).toBe(130)
     expect(state.profile.totalFocusSeconds).toBe(350)
   })
 
@@ -55,19 +55,36 @@ describe('MaoMemento game rules', () => {
   })
 
   it('rejects purchases that exceed the shared wallet balance', () => {
-    const state = gameReducer(createInitialState(), { type: 'shop/purchase', itemId: 'hat', transactionId: 'p1', now })
-    expect(state.profile.coins).toBe(30)
+    const state = gameReducer({ ...createInitialState(), profile: { ...createInitialState().profile, coins: 20 } }, { type: 'shop/purchase', itemId: 'hat', transactionId: 'p1', now })
+    expect(state.profile.coins).toBe(20)
     expect(state.inventory.hat).toBe(0)
     expect(state.notice).toContain('金币不够')
   })
 
   it('claims an unlocked growth reward only once', () => {
     let state = createInitialState()
-    state = { ...state, profile: { ...state.profile, growth: 20 } }
+    state = { ...state, profile: { ...state.profile, growth: 30 } }
     state = gameReducer(state, { type: 'growth/claim', node: 1, now })
     state = gameReducer(state, { type: 'growth/claim', node: 1, now: now + 1 })
-    expect(state.profile.coins).toBe(40)
+    expect(state.profile.coins).toBe(145)
     expect(state.claimedGrowth).toEqual([1])
     expect(state.ledger).toHaveLength(1)
+  })
+
+  it('equips multiple wardrobe categories while replacing only the same category', () => {
+    let state = { ...createInitialState(), profile: { ...createInitialState().profile, coins: 500 } }
+    state = gameReducer(state, { type: 'shop/purchase', itemId: 'hat', transactionId: 'wardrobe-1', now })
+    state = gameReducer(state, { type: 'shop/purchase', itemId: 'top-sweater', transactionId: 'wardrobe-2', now })
+    state = gameReducer(state, { type: 'shop/use', itemId: 'hat', now })
+    state = gameReducer(state, { type: 'shop/use', itemId: 'top-sweater', now })
+    expect(state.profile.equippedItems).toMatchObject({ 帽子: 'hat', 上衣: 'top-sweater' })
+    expect(state.profile.equippedItem).toBe('top-sweater')
+  })
+
+  it('spends diamonds for diamond wardrobe items', () => {
+    let state = createInitialState()
+    state = gameReducer(state, { type: 'shop/purchase', itemId: 'eyes-star', transactionId: 'diamond-1', now })
+    expect(state.profile.diamonds).toBe(8)
+    expect(state.inventory['eyes-star']).toBe(1)
   })
 })
