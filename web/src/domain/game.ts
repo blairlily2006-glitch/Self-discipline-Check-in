@@ -14,6 +14,9 @@ const initialProfile: Profile = {
   streakDays: 0,
   lastActivityDate: '',
   mood: '心情不错',
+  hunger: 60,
+  cleanliness: 60,
+  happiness: 60,
   equippedItems: {},
   equippedItem: '',
   isNight: false,
@@ -174,14 +177,30 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const quantity = state.inventory[item.id] ?? 0
       if (quantity < 1) return notice(state, '背包里没有这件道具了。')
       const isWearable = ['裤子', '上衣', '鞋子', '眼睛', '睫毛', '帽子'].includes(item.category)
+      const currentStatus = item.category === '快餐' ? state.profile.hunger
+        : item.category === '清洁' ? state.profile.cleanliness
+          : item.category === '玩具' ? state.profile.happiness : 0
+      if (!isWearable && currentStatus >= 100) {
+        const statusName = item.category === '快餐' ? '饱腹感' : item.category === '清洁' ? '清洁度' : '心情'
+        return notice(state, `${statusName}已经满了，先留着这件用品吧。`)
+      }
+      const statusChange = isWearable ? {} : item.category === '快餐'
+        ? { hunger: Math.min(100, state.profile.hunger + 20) }
+        : item.category === '清洁'
+          ? { cleanliness: Math.min(100, state.profile.cleanliness + 20) }
+          : { happiness: Math.min(100, state.profile.happiness + 20) }
+      const updatedStatus = item.category === '快餐' ? '吃饱啦，好满足'
+        : item.category === '清洁' ? '香喷喷的，舒服多啦'
+          : item.category === '玩具' ? '和你玩得很开心' : state.profile.mood
       return notice({
         ...state,
         inventory: isWearable ? state.inventory : { ...state.inventory, [item.id]: quantity - 1 },
         profile: {
           ...state.profile,
+          ...statusChange,
           equippedItem: isWearable ? item.id : state.profile.equippedItem,
           equippedItems: isWearable ? { ...state.profile.equippedItems, [item.category as WearableCategory]: item.id } : state.profile.equippedItems,
-          mood: item.effect,
+          mood: updatedStatus,
           growth: state.profile.growth + (isWearable ? 0 : 1),
         },
       }, `${state.profile.catName}${item.effect}`)
@@ -207,7 +226,14 @@ export function validateState(value: unknown): GameState {
   if (!value || typeof value !== 'object') return initial
   const stored = value as Partial<GameState>
   if (stored.schemaVersion !== 1 || !stored.profile || !Array.isArray(stored.tasks) || !Array.isArray(stored.sessions)) return initial
-  const profile = { ...initial.profile, ...stored.profile, equippedItems: { ...(stored.profile.equippedItems ?? {}) } }
+  const profile = {
+    ...initial.profile,
+    ...stored.profile,
+    hunger: Number.isFinite(stored.profile.hunger) ? stored.profile.hunger : initial.profile.hunger,
+    cleanliness: Number.isFinite(stored.profile.cleanliness) ? stored.profile.cleanliness : initial.profile.cleanliness,
+    happiness: Number.isFinite(stored.profile.happiness) ? stored.profile.happiness : initial.profile.happiness,
+    equippedItems: { ...(stored.profile.equippedItems ?? {}) },
+  }
   if (profile.equippedItem && Object.keys(profile.equippedItems).length === 0) profile.equippedItems = { 帽子: profile.equippedItem }
   if (!cats.some((cat) => cat.id === profile.catType) || !Number.isFinite(profile.coins) || !Number.isFinite(profile.growth)) return initial
   return {

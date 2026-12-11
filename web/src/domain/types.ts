@@ -15,6 +15,9 @@ export interface Profile {
   streakDays: number
   lastActivityDate: string
   mood: string
+  hunger: number
+  cleanliness: number
+  happiness: number
   equippedItems: Partial<Record<WearableCategory, string>>
   /** Kept for migration from the first web prototype. */
   equippedItem: string
