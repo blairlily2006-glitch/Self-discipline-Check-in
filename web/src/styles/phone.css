@@ -1817,6 +1817,114 @@ body {
   background: transparent;
 }
 
+/* Live interaction layer: the real screens own navigation and state. */
+.shop-page {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+  padding-bottom: 28px;
+  background: #fffaf0;
+}
+
+.shop-page > .shop-reference-image,
+.shop-page > .shop-reference-items,
+.shop-page > .shop-reference-tabs,
+.shop-page > .wardrobe-reference-items,
+.shop-page > .shop-live-balance {
+  display: none !important;
+}
+
+.shop-page > .shop-reference-back {
+  position: absolute;
+  top: 18px;
+  left: 17px;
+  z-index: 8;
+  width: 34px;
+  height: 34px;
+  background: #fff4ce;
+}
+
+.shop-page > .page-heading,
+.shop-page > .shop-switch,
+.shop-page > .shop-balance-line,
+.shop-page > .category-tabs,
+.shop-page > .shop-grid,
+.shop-page > .shop-empty,
+.shop-page > .shop-tip {
+  display: block;
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.shop-page > .page-heading {
+  padding: 20px 17px 0 62px;
+}
+
+.shop-page > .shop-switch {
+  display: flex;
+}
+
+.shop-page > .shop-grid {
+  display: grid;
+}
+
+.shop-page > .shop-tip {
+  display: flex;
+}
+
+.shop-page .shop-live-balances {
+  display: inline-flex;
+}
+
+.profile-page {
+  min-height: 100%;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  background: #fffaf0;
+}
+
+.profile-page > .page-heading,
+.profile-page > .profile-card,
+.profile-page > .profile-stats,
+.profile-page > .profile-section,
+.profile-page > .wallet-history {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.profile-page > .page-heading {
+  padding-top: 8px;
+}
+
+.room-tool-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(111, 82, 35, .16);
+  border-radius: 50%;
+  background: rgba(255, 250, 229, .9);
+  color: #6c542e;
+  cursor: pointer;
+}
+
+.room-tool-button:active {
+  transform: scale(.94);
+}
+
+.balance__divider {
+  margin: 0 2px;
+  color: #bda974;
+}
+
+.balance__diamond {
+  font-size: 12px;
+}
+
 .shop-reference-tabs button {
   color: transparent;
   cursor: pointer;
@@ -2428,5 +2536,87 @@ body {
   width: 82%;
   height: 8.5%;
   border-radius: 32px !important;
+}
+
+/* Final live-screen overrides must stay after the legacy reference-board rules. */
+.shop-page {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-y: auto !important;
+  padding-bottom: 28px;
+  background: #fffaf0;
+}
+
+.shop-page > .shop-reference-image,
+.shop-page > .shop-reference-items,
+.shop-page > .shop-reference-tabs,
+.shop-page > .wardrobe-reference-items,
+.shop-page > .shop-live-balance {
+  display: none !important;
+}
+
+.shop-page > .shop-reference-back {
+  position: absolute;
+  top: 18px;
+  left: 17px;
+  z-index: 20;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  background: #fff4ce;
+}
+
+.shop-page > .page-heading,
+.shop-page > .shop-switch,
+.shop-page > .shop-balance-line,
+.shop-page > .category-tabs,
+.shop-page > .shop-grid,
+.shop-page > .shop-empty,
+.shop-page > .shop-tip {
+  position: relative;
+  z-index: 2;
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.shop-page > .page-heading {
+  padding: 20px 17px 0 62px;
+}
+
+.shop-page > .shop-switch {
+  display: flex !important;
+}
+
+.shop-page > .shop-grid {
+  display: grid !important;
+}
+
+.shop-page > .shop-tip {
+  display: flex !important;
+}
+
+.profile-page {
+  min-height: 100%;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  background: #fffaf0;
+}
+
+.profile-page > .page-heading,
+.profile-page > .profile-card,
+.profile-page > .profile-stats,
+.profile-page > .profile-section,
+.profile-page > .wallet-history {
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.profile-page > .page-heading {
+  display: flex !important;
+  padding-top: 8px;
 }
 

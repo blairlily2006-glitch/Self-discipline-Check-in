@@ -20,6 +20,7 @@ export interface GameApi {
   claimGrowthReward: (node: number) => void
   updateProfile: (nickname: string, catName: string) => void
   toggleNight: () => void
+  notify: (message: string) => void
 }
 
 const GameContext = createContext<GameApi | null>(null)
@@ -64,6 +65,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     claimGrowthReward: (node) => dispatch({ type: 'growth/claim', node, now: Date.now() }),
     updateProfile: (nickname, catName) => dispatch({ type: 'profile/update', nickname, catName }),
     toggleNight: () => dispatch({ type: 'room/toggle-night' }),
+    notify: (message) => dispatch({ type: 'notice/show', message }),
   }), [state])
 
   return <GameContext.Provider value={api}>{children}</GameContext.Provider>

@@ -195,6 +195,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       next = { ...next, profile: { ...next.profile, diamonds: next.profile.diamonds + reward.diamonds } }
       return notice(next, `成长奖励已领取：${reward.coins} 金币${reward.diamonds ? `和 ${reward.diamonds} 钻石` : ''}`)
     }
+    case 'notice/show':
+      return notice(state, action.message)
     case 'notice/dismiss':
       return state.notice ? { ...state, notice: null } : state
   }

@@ -6,8 +6,8 @@ export function Brand({ compact = false }: { compact?: boolean }) {
   return <div className={`brand ${compact ? 'brand--compact' : ''}`}><span className="brand__mark">🐱</span><span><strong>MaoMemento</strong>{!compact && <small>和猫咪一起慢慢成长</small>}</span></div>
 }
 
-export function Balance({ coins }: { coins: number }) {
-  return <span className="balance"><Coins size={16} fill="currentColor" /><b>{coins}</b></span>
+export function Balance({ coins, diamonds }: { coins: number; diamonds?: number }) {
+  return <span className="balance"><Coins size={16} fill="currentColor" /><b>{coins}</b>{diamonds !== undefined && <><span className="balance__divider">·</span><span className="balance__diamond">💎</span><b>{diamonds}</b></>}</span>
 }
 
 export function Button({ children, onClick, variant = 'primary', disabled = false, className = '', type = 'button' }: {

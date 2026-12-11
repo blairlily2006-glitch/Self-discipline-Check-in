@@ -27,7 +27,7 @@ function TaskEditor({ task, onClose }: { task: AppTask | null; onClose: () => vo
 }
 
 export default function TasksPage({ onBack, onFocus }: { onBack: () => void; onFocus: (taskTitle?: string) => void }) {
-  const { state, completeTask } = useGame()
+  const { state, completeTask, notify } = useGame()
   const [editing, setEditing] = useState<AppTask | null | undefined>(undefined)
   const [filter, setFilter] = useState<'今日' | '待完成' | '已完成'>('今日')
   const tasks = state.tasks.filter((task) => filter === '今日' || (filter === '已完成' ? task.completedAt !== null : task.completedAt === null))
@@ -36,8 +36,8 @@ export default function TasksPage({ onBack, onFocus }: { onBack: () => void; onF
     <div className="tasks-reference__tabs" role="tablist">{(['今日', '待完成', '已完成'] as const).map((tab) => <button key={tab} role="tab" aria-selected={filter === tab} className={filter === tab ? 'is-active' : ''} onClick={() => setFilter(tab)}>{tab}</button>)}</div>
     <section className="tasks-reference__list">
       {tasks.length ? tasks.map((task) => <article className={`reference-task ${task.completedAt !== null ? 'is-complete' : ''}`} key={task.id}>
-        <button className="reference-task__check" aria-label={task.completedAt !== null ? `${task.title}已完成` : `完成${task.title}`} onClick={() => task.completedAt === null && completeTask(task.id)}>{task.completedAt !== null ? <Check size={16} /> : <Circle size={22} fill="currentColor" />}</button>
-        <button className="reference-task__title" onClick={() => task.completedAt === null && onFocus(task.title)}>{task.title}</button>
+        <button className="reference-task__check" aria-label={task.completedAt !== null ? `${task.title}已完成` : `完成${task.title}`} onClick={() => task.completedAt === null ? completeTask(task.id) : notify('这件任务已经完成啦。')}>{task.completedAt !== null ? <Check size={16} /> : <Circle size={22} fill="currentColor" />}</button>
+        <button className="reference-task__title" onClick={() => task.completedAt === null ? onFocus(task.title) : setEditing(task)}>{task.title}</button>
         {task.completedAt === null ? <button className="reference-task__play" aria-label={`开始专注：${task.title}`} onClick={() => onFocus(task.title)}><Play size={17} fill="currentColor" /></button> : <span className="reference-task__play reference-task__play--done"><Check size={17} /></span>}
         <button className="reference-task__marker" aria-label={`管理任务：${task.title}`} onClick={() => setEditing(task)} />
       </article>) : <EmptyState title={filter === '已完成' ? '还没有完成的任务' : '今天还没有任务'} detail="添加一件今天想完成的小事吧。" />}

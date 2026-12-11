@@ -28,6 +28,11 @@ export default function App() {
     return () => window.removeEventListener('resize', updateScale)
   }, [])
   const onNavigate = useCallback((next: string) => {
+    if (next === 'tasks') {
+      setPetView('room')
+      setPage('home')
+      return
+    }
     if (next === 'shop' || next === 'wardrobe') {
       setPetView('room')
       setShopMode(next)
@@ -45,23 +50,27 @@ export default function App() {
     setFocusTaskTitle(taskTitle)
     setPage('focus')
   }, [])
+  const goToTasks = useCallback(() => {
+    setPetView('room')
+    setPage('home')
+  }, [])
 
   let screen
   if (!state.profile.hasAdopted) {
     screen = <main className="device-page device-page--onboarding"><OnboardingPage /></main>
   } else if (page === 'focus') {
-    screen = <main className="device-page device-page--focus"><FocusPage onBack={() => setPage('home')} taskTitle={focusTaskTitle} /></main>
+    screen = <main className="device-page device-page--focus"><FocusPage onBack={goToTasks} taskTitle={focusTaskTitle} /></main>
   } else {
     screen = <main className="device-page"><div className="app-layout"><div className="app-main">
       <div className="app-content" key={page}>
         {page === 'home' && <HomePage onNavigate={onNavigate} onFocus={openFocus} />}
-        {page === 'tasks' && <TasksPage onBack={() => setPage('home')} onFocus={openFocus} />}
+        {page === 'tasks' && <TasksPage onBack={goToTasks} onFocus={openFocus} />}
         {page === 'pet' && <PetPage view={petView} onViewChange={setPetView} onShop={onNavigate} />}
         {page === 'growth' && <GrowthPage onBack={() => setPage('pet')} />}
         {page === 'me' && <ProfilePage onGrowth={() => setPage('growth')} />}
         {page === 'shop' && <ShopPage wardrobe={shopMode === 'wardrobe'} onModeChange={setShopMode} onBack={() => setPage('pet')} />}
       </div>
-      <div className="mobile-nav"><NavBar active={page === 'home' ? 'tasks' : page} onNavigate={onNavigate} /></div>
+      <div className="mobile-nav"><NavBar active={page === 'home' || page === 'tasks' ? 'tasks' : page} onNavigate={onNavigate} /></div>
     </div></div></main>
   }
 

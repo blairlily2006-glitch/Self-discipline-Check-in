@@ -78,6 +78,7 @@ export type GameAction =
   | { type: 'shop/purchase'; itemId: string; transactionId: string; now: number }
   | { type: 'shop/use'; itemId: string; now: number }
   | { type: 'growth/claim'; node: number; now: number }
+  | { type: 'notice/show'; message: string }
   | { type: 'notice/dismiss' }
 
 export interface CatalogItem {
