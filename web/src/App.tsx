@@ -68,7 +68,7 @@ export default function App() {
         {page === 'pet' && <PetPage view={petView} onViewChange={setPetView} onShop={onNavigate} />}
         {page === 'growth' && <GrowthPage onBack={() => setPage('pet')} />}
         {page === 'me' && <ProfilePage onGrowth={() => setPage('growth')} />}
-        {page === 'shop' && <ShopPage wardrobe={shopMode === 'wardrobe'} onModeChange={setShopMode} onBack={() => setPage('pet')} />}
+        {page === 'shop' && <ShopPage wardrobe={shopMode === 'wardrobe'} onModeChange={setShopMode} onBack={() => setPage('pet')} onTasks={goToTasks} />}
       </div>
       <div className="mobile-nav"><NavBar active={page === 'home' || page === 'tasks' ? 'tasks' : page} onNavigate={onNavigate} /></div>
     </div></div></main>
